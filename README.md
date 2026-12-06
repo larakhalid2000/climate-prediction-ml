@@ -2,7 +2,8 @@
 
 How well can CO₂ emissions, methane, population and geography explain a country's climate? This project merges three global datasets (178 countries, 1940–2024) and trains regression models to predict **average annual temperature** and **annual precipitation**.
 
-**Author:** Lara AlKahtani · Prince Sultan University
+**Course:** CS361 Introduction to Artificial Intelligence — Prince Sultan University
+**Author:** Lara AlKahtani
 
 ---
 
