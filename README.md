@@ -1,6 +1,6 @@
 # Climate Prediction with Machine Learning
 
-How well can CO₂ emissions, methane, population and geography explain a country's climate? This project merges three global datasets (178 countries, 1940–2024) and trains regression models to predict **average annual temperature** and **annual precipitation**.
+How well can CO₂ emissions, methane, population and geography explain a country's climate? This project merges three global datasets (178 countries, 1940–2024), trains regression models to predict **average annual temperature** and **annual precipitation**, and serves them in an interactive **Streamlit web app**.
 
 **Course:** CS361 Introduction to Artificial Intelligence — Prince Sultan University
 **Author:** Lara AlKahtani
@@ -18,6 +18,12 @@ How well can CO₂ emissions, methane, population and geography explain a countr
 
 Temperature is predicted within about 0.4 °C on unseen data. Geography (country) explains most of the variation, while year and emissions capture the warming trend over time.
 
+## Streamlit app
+
+Pick a model, a country, a year and emission values in the sidebar, then press **Predict** to get the expected temperature and precipitation. The app also shows model performance, a dataset preview and global trend charts.
+
+![Climate Prediction App](screenshots/app_prediction.png)
+
 ## Pipeline
 
 1. **Data collection** — average monthly surface temperature, annual precipitation, and CO₂ / methane / population data (Our World in Data).
@@ -26,25 +32,28 @@ Temperature is predicted within about 0.4 °C on unseen data. Geography (country
 4. **Exploratory analysis** — global temperature and CO₂ trends, hottest / coldest countries, top emitters.
 5. **Feature engineering** — one-hot encoded countries (181 features).
 6. **Modeling and evaluation** — Linear Regression vs Random Forest for each target, scored with MAE, RMSE and R², plus actual-vs-predicted plots and feature importance.
+7. **Deployment** — Streamlit app (`app.py`) that trains both models and returns live predictions from user inputs.
 
 ## Tech stack
 
-Python · pandas · scikit-learn · Matplotlib · seaborn · Jupyter
+Python · pandas · scikit-learn · Streamlit · Matplotlib · seaborn · Jupyter
 
 ## Files
 
 | File | Description |
 |---|---|
+| `app.py` | Streamlit prediction app |
 | `climate project.ipynb` | Full analysis and models |
 | `average-monthly-surface-temperature.csv` | Temperature source data |
 | `average-precipitation-per-year.csv` | Precipitation source data |
 | `owid-co2-data.csv` | CO₂, methane and population data |
-| `merged climate data.csv` | Cleaned, merged dataset used for modeling |
+| `merged_climate_data.csv` | Cleaned, merged dataset used by the app and models |
 | `requirements.txt` | Python packages |
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-jupyter notebook "climate project.ipynb"
+streamlit run app.py              # web app
+jupyter notebook "climate project.ipynb"   # full analysis
 ```
